@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market FIFF</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #0a0a0f, #000);
+      color: #fff;
+      font-family: "Orbitron", sans-serif;
+      overflow-x: hidden;
+      flex-direction: column;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .typing {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: transparent;
+      background: linear-gradient(90deg, #00f5ff, #00ff95, #0077ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      white-space: pre-line;
+      border-right: 3px solid #00ffe0;
+      display: inline-block;
+      overflow: hidden;
+      animation: blinkCursor 0.8s infinite;
+    }
+
+    @keyframes blinkCursor {
+      50% {
+        border-color: transparent;
+      }
+    }
+
+    .buttons {
+      margin-top: 30px;
+      display: none;
+      opacity: 0;
+    }
+
+    .btn {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #fff;
+      background: linear-gradient(90deg, #0077ff, #00f5ff);
+      border: none;
+      padding: 14px 40px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px #00eaff, 0 0 30px #0077ff inset;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px #00ffe0, 0 0 50px #0077ff inset;
+    }
+
+    .fade-in {
+      display: block !important;
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .channels {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      opacity: 0;
+      display: none;
+    }
+
+    .channels a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: bold;
+      padding: 10px 20px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #00f5ff, #0077ff);
+      box-shadow: 0 0 10px rgba(0,255,200,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .channels a:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(0,255,200,0.6);
+    }
+
+    .channels.fade-in {
+      display: flex !important;
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    .products {
+      display: none;
+      opacity: 0;
+      margin-top: 40px;
+      max-width: 900px;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .products.show {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      animation: fadeIn 1.5s ease forwards;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,255,200,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 25px rgba(0,255,200,0.3);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      color: #00f5ff;
+    }
+
+    .card p, .card ul {
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .order-btn {
+      display: inline-block;
+      margin: 10px 5px 0 0;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: #fff;
+      background: linear-gradient(90deg, #00f5ff, #0077ff);
+      box-shadow: 0 0 10px rgba(0,255,200,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .order-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(0,255,200,0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="typing" id="typing"></div>
+    <div class="buttons" id="buttons">
+      <button class="btn" id="produkBtn">Produk & Tools Digital🛠 </button>
+    </div>
+
+    <!-- Channels -->
+    <nav class="channels" id="channels">
+      <a href="https://t.me/FebbStecu" target="_blank">Kontak Owner</a>
+      <a href="https://t.me/FebbAlways" target="_blank">Info Channel</a>
+      <a href="https://t.me/FebbApeci" target="_blank">Room Publik</a>
+    </nav>
+  </div>
+
+  <!-- Produk list -->
+  <div class="products" id="products">
+    <div class="card">
+      <h3>PARTNER 15K FEBB</h3>
+      <p> ➡️ GET FUNC<br> ➡️ GET BASE TANPA ENC<br> ➡️ GET HTML PAYMENT + TUTOR JADI LINK WEB<br> ➡️ GET SC JASHER<br> ➡️ GET RESELER OSCAR INVICTUS<br> ➡️ GET ADMIN CH<br> ➡️ GET MOON FREE UP<br>➡️ GET SC JASHER ( NO ENC )<br> ➡️ GET FREEUP X-RAYEN<br> ➡️ GET PARTNER FUNCTION<br> ➡️ GET BASE RANDOM<br> ➡️ GET FREE UP APOPHIPS<br> ➡️ GET VOLCANIC FULL UP<br> ➡️ GET PARTNER OBLIVIOM STORM<br> ➡️ GET VENOMIC FREE UP<br>➡️ GET MURNOKOSS<br>➡️ DAPAT APK MOD<br>➡️ DIBANTU BALIK MODAL<br>100% BALMOD<br>➡️ GET TEXAS FULL UP<br>➡️ DI AJARIN BIKIN SCRIPT<br>FULL PENGAJARAN PASANG FUNCT<br>➡️ GET ADMIN CH</p>
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a>
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>
+    </div>
+
+    <div class="card"> 
+      <h3>PARTNER VVIP 40K</h3>
+      <p> ➡️ GET PT FUNCT<br> ➡️ GET BASE TANPA ENC<br> ➡️ GET HTML PAYMENT<br> ➡️ GET SC JASHER<br> ➡️ GET ADMIN GB<br> ➡️ GET ADMIN CH<br> ➡️ GET TUTORIAL PASANG FUNC<br>➡️ GET SEMUA SCRIPT + RESELER + PT DARI GW<br> ➡️ GET PT OBLIVION STORM<br> ➡️ GET MUR PHISING<br>➡️ GET BANTU PROJEK SC LU <br>➡️ GET FREE UP FLOID<br>➡️ GET FULL UP APOPHIPS<br>➡️ GET PT OBLIVIOM STORM <br>➡️ GET PT APK BUG XPHANTOM<br>➡️ GET PT SC NOROI INVCITUS<br>➡️ GET PT SC VORTEX<br> ➡️  GET RESELLER PANEL<br> ➡️ GET MURBAN (MURID BANNED)<br>➡️ GET MURNOKOSS<br>➡️ GET TUTOR BUAT SCRIPT<br>➡️ GET PT FUNC<br>➡️ GET BASE RANDOM<br>➡️ GET MURID PHISING<br> ➡️ GET FULL UP VENOMIC<br>➡  GET FULL UP THE FIERCE DEVIL<br>➡  GET X-VIOLET<br>➡️ GET FREE VINIC EXTATCO<br>➡️ GET TEXAS FULL UP<br>➡  GET FULL UP VAELTRIX<br>➡️ GET PT OSCAR INVICTUS<br>➡️ GET MOON FREE UP<br>➡  GET PT OBLIVION<br>➡️ GET PT APK BUG X-PHANTOM</p>
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a>
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>
+    </div>
+
+    <div class="card"> 
+      <h3>MURBANN 10K</h3> 
+      <ul> 
+        <li>👑 Bisa open jasa b4n</li>
+        <li>👑 Auto balmod 100%</li>
+        <li>👑 Masuk Grup khusus ban</li>
+        <li>👑 Metode selalu update</li>
+        <li>👑 Dapet apk b4n/unb4n free</li>
+        <li>👑 One Report Dekz</li>
+        <li>👑 Dapet tutorial b4nindo</li>
+      </ul>
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a>
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>
+    </div>
+
+    <div class="card"> 
+      <h3>Script NOROI INVICTUS</h3> 
+      <ul> 
+        <li>No Update: Rp 20K</li> 
+        <li>Full Update: Rp 30K</li> 
+        <li>Reseller SC: Rp 50K</li> 
+        <li>Partner SC: Rp 70K</li>
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a> 
+    </div> 
+    <div class="card"> 
+      <h3>Script Oblivion Storm</h3> 
+      <ul> 
+        <li>No Update: Rp 15K</li> 
+        <li>FREE Update 3x: Rp 20K</li> 
+        <li>RESELER: Rp 30K</li> 
+        <li>PARTNER: Rp 50K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a> 
+    </div> 
+    <div class="card"> 
+     <h3>Script Oscar Invictus</h3> 
+      <ul> 
+        <li>No Update: Rp 30K</li> 
+        <li>Full Update: Rp 40K</li> 
+        <li>Reseller SC: Rp 60K</li> 
+        <li>Partner SC: Rp 100K</li>
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a> 
+    </div> 
+    <div class="card"> 
+      <h3>Script Spiderman Trasher</h3> 
+      <ul> 
+        <li>Free Update 3x: Rp 20K</li> 
+        <li>Full Update: Rp 35K</li> 
+        <li>Reseller SC: Rp 55K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a> 
+    </div> 
+ <div class="card"> 
+      <h3>Script Vortex Invictus</h3> 
+      <ul> 
+        <li>No Update: Rp 20K</li> 
+        <li>Full Update: Rp 30K</li> 
+        <li>Reseller SC: Rp 40K</li> 
+        <li>Partner SC: Rp 60K</li>
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>
+      </div>
+      <div class="card"> 
+      <h3>Script Obito</h3> 
+      <ul> 
+        <li>No Update: Rp 20K</li> 
+        <li>Full Update: Rp 30K</li>
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>                                </div>
+      <div class="card"> 
+      <h3>Script Vanila Invictus</h3> 
+      <ul> 
+        <li>No Update: Rp 20K</li> 
+        <li>Full Update: Rp 25K</li>
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>
+      </div>
+      <div class="card"> 
+      <h3>Script Itachi Crash</h3> 
+      <ul> 
+        <li>No Update: Rp 10K</li> 
+        <li>Full Update: Rp 20K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>      
+     </div>
+      <div class="card"> 
+      <h3>Apk Bug X-Phantom</h3> 
+      <ul> 
+        <li>Akses 1Bulan: Rp 20K</li> 
+        <li>Akses Permanen: Rp 40K</li> 
+        <li>Reseller: Rp 50K</li> 
+        <li>Partner: Rp 70K</li>
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>                                   </div>
+      <div class="card"> 
+      <h3>Script Texas</h3> 
+      <ul> 
+        <li>No Update: Rp 35K</li> 
+        <li>Full Update: Rp 50K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>
+        </div>
+      <div class="card"> 
+      <h3>Script Fanzz Crash</h3> 
+      <ul> 
+        <li>No Update: Rp 30K</li> 
+        <li>Full Update: Rp 45K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>       
+       </div>
+      <div class="card"> 
+      <h3>Script Shadow Infinity</h3> 
+      <ul> 
+        <li>No Update: Rp 20K</li> 
+        <li>Full Update: Rp 50K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>                    
+         </div>
+      <div class="card"> 
+      <h3>Surxrat V1.4</h3> 
+      <ul> 
+        <li>Price: Rp 30K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a> 
+       </div>
+      <div class="card"> 
+      <h3>Script Voltra</h3> 
+      <ul> 
+        <li>No Update: Rp 35K</li> 
+        <li>Full Update: Rp 60K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>      
+        </div>
+      <div class="card"> 
+      <h3>Script Vaeltrix</h3> 
+      <ul> 
+        <li>No Update: Rp 30K</li> 
+        <li>Full Update: Rp 50K</li> 
+        <li>Reseller SC: Rp 100k</li>
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>                           
+          </div>
+      <div class="card"> 
+      <h3>Script Xavioner</h3> 
+      <ul> 
+        <li>No Update: Rp 30K</li> 
+        <li>Full Update: Rp 45K</li> 
+        <li>Reseller SC: Rp 60K</li> 
+        <li>Partner SC: Rp 100K</li>
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>
+            </div>
+      <div class="card"> 
+      <h3>Script Quidelow Crash</h3> 
+      <ul> 
+        <li>No Update: Rp 20K</li> 
+        <li>Full Update: Rp 30K</li> 
+        <li>Reseller SC: Rp 50K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>
+           </div>
+      <div class="card"> 
+      <h3>Script Sasuke Infinity</h3> 
+      <ul> 
+        <li>No Update: Rp 40K</li> 
+        <li>Full Update: Rp 70K</li> 
+        <li>Reseller SC: Rp 100K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>
+           </div>
+      <div class="card"> 
+      <h3>Script Volcanic</h3> 
+      <ul> 
+        <li>No Update: Rp 20K</li> 
+        <li>Full Update: Rp 50K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>         
+         </div>
+      <div class="card"> 
+      <h3>Script Apophis</h3> 
+      <ul> 
+        <li>No Update: Rp 30K</li> 
+        <li>Full Update: Rp 50K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>
+      </div>
+      <div class="card"> 
+      <h3>Script Venomic</h3> 
+      <ul> 
+        <li>No Update: Rp 45K</li> 
+        <li>Full Update: Rp 75K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>
+         </div>
+      <div class="card"> 
+      <h3>Script Moon</h3> 
+      <ul> 
+        <li>No Update: Rp 30K</li> 
+        <li>Full Update: Rp 50K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>
+      </div>
+      <div class="card"> 
+      <h3>Script X-Violet</h3> 
+      <ul> 
+        <li>No Update: Rp 35K</li> 
+        <li>Full Update: Rp 55K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>
+         </div>
+      <div class="card"> 
+      <h3>Script X-Rayen</h3> 
+      <ul> 
+        <li>No Update: Rp 30K</li> 
+        <li>Free Update: Rp 50K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>
+          </div>
+      <div class="card"> 
+      <h3>Script Voltra</h3> 
+      <ul> 
+        <li>No Update: Rp 20K</li> 
+        <li>Full Update: Rp 40K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>
+      </div>
+      <div class="card"> 
+      <h3>Script Night Clawler</h3> 
+      <ul> 
+        <li>No Update: Rp 15K</li> 
+        <li>Full Update: Rp 40K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>
+         </div>
+      <div class="card"> 
+      <h3>Script Xavioner</h3> 
+      <ul> 
+        <li>No Update: Rp 35K</li> 
+        <li>Full Update: Rp 60K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>                                     </div>
+      <div class="card"> 
+      <h3>Script Atlantic Blood</h3> 
+      <ul> 
+        <li>No Update: Rp 40K</li> 
+        <li>Full Update: Rp 80K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/4iuwao.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>
+     </div>
+      <div class="card"> 
+      <h2>Hubungi Contact Owner Di Bawah Untuk Info lebih Lanjut🛠</h1> 
+      <ul>
+       <a class="order-btn" href="https://t.me/FebbAlways" target="_blank">Hubungi</a>
+       
+  <script>
+    const text = ["WELCOME TO", "MARKET FEBB"];
+    let i = 0, j = 0;
+    const speed = 100;
+    const typingElement = document.getElementById("typing");
+    const buttons = document.getElementById("buttons");
+    const produkBtn = document.getElementById("produkBtn");
+    const products = document.getElementById("products");
+    const channels = document.getElementById("channels");
+
+    function typeWriter() {
+      if (i < text.length) {
+        if (j < text[i].length) {
+          typingElement.textContent += text[i][j];
+          j++;
+          setTimeout(typeWriter, speed);
+        } else {
+          typingElement.textContent += "\n";
+          i++;
+          j = 0;
+          setTimeout(typeWriter, 500);
+        }
+      } else {
+        typingElement.style.borderRight = "none";
+        buttons.classList.add("fade-in");
+        channels.classList.add("fade-in");
+      }
+    }
+
+    produkBtn.addEventListener("click", () => {
+      products.classList.add("show");
+      window.scrollTo({ top: products.offsetTop, behavior: "smooth" });
+    });
+
+    window.onload = typeWriter;
+  </script>
+</body>
+</html>
